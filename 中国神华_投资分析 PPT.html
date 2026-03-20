@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中国神华（601088）投资分析</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/harmonyos-sans@1.0.0/css/harmonyos-sans.min.css" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'HarmonyOS Sans SC', '思源黑体', sans-serif;
+      background: #000;
+      color: #fff;
+      overflow: hidden;
+    }
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 40px;
+      position: relative;
+      animation: fadeIn 0.6s ease;
+    }
+    .slide.active { display: flex; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .bg-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, rgba(0,0,0,0) 70%);
+      border-radius: 50%;
+      animation: float 20s infinite ease-in-out;
+      z-index: 0;
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(100px, -50px) scale(1.1); }
+      50% { transform: translate(-50px, 100px) scale(0.9); }
+      75% { transform: translate(-100px, -50px) scale(1.05); }
+    }
+    .content { z-index: 1; max-width: 900px; width: 100%; }
+    h1 {
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #fff 0%, #9ca3af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    h2 {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 32px;
+      color: #fff;
+    }
+    h3 {
+      font-size: 28px;
+      font-weight: 600;
+      color: #3b82f6;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 22px;
+      line-height: 1.8;
+      color: #e5e7eb;
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+    .highlight {
+      color: #3b82f6;
+      font-weight: 600;
+    }
+    .success { color: #10b981; font-weight: 600; }
+    .warning { color: #f59e0b; font-weight: 600; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 40px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 32px;
+      backdrop-filter: blur(10px);
+    }
+    .card h4 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #3b82f6;
+    }
+    .card p { font-size: 16px; color: #9ca3af; }
+    .stat {
+      text-align: center;
+      padding: 24px;
+    }
+    .stat-value {
+      font-size: 56px;
+      font-weight: 900;
+      color: #3b82f6;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 16px;
+      color: #9ca3af;
+      margin-top: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 32px;
+    }
+    th, td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    th {
+      font-size: 16px;
+      color: #9ca3af;
+      font-weight: 500;
+    }
+    td { font-size: 18px; color: #e5e7eb; }
+    .check { color: #10b981; font-size: 24px; }
+    .progress-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255,255,255,0.1);
+    }
+    .progress-fill {
+      height: 100%;
+      background: #3b82f6;
+      transition: width 0.3s ease;
+    }
+    .nav-hint {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      font-size: 14px;
+      color: #6b7280;
+    }
+    .quote {
+      font-size: 28px;
+      font-style: italic;
+      color: #9ca3af;
+      border-left: 4px solid #3b82f6;
+      padding-left: 32px;
+      margin: 40px 0;
+    }
+    .big-number {
+      font-size: 120px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow" style="top: -200px; right: -200px;"></div>
+  <div class="bg-glow" style="bottom: -200px; left: -200px; animation-delay: -10s;"></div>
+
+  <!-- Slide 1: 封面 -->
+  <div class="slide active">
+    <div class="content" style="text-align: center;">
+      <p style="color: #3b82f6; font-size: 18px; margin-bottom: 24px;">深度投资分析报告</p>
+      <h1>中国神华<br/>601088</h1>
+      <p style="color: #9ca3af; margin-top: 40px;">基于段永平投资哲学</p>
+      <p style="color: #6b7280; font-size: 16px; margin-top: 60px;">2026-03-19</p>
+    </div>
+  </div>
+
+  <!-- Slide 2: 公司一句话 -->
+  <div class="slide">
+    <div class="content">
+      <h2>公司一句话</h2>
+      <p class="quote">中国神华是全球最大的煤炭上市公司，采用"煤电路港航化"一体化运营模式。</p>
+      <div class="grid-3">
+        <div class="card stat">
+          <div class="stat-value" style="font-size: 42px;">优质</div>
+          <div class="stat-label">低成本煤矿</div>
+        </div>
+        <div class="card stat">
+          <div class="stat-value" style="font-size: 42px;">自有</div>
+          <div class="stat-label">铁路 + 港口 + 船队</div>
+        </div>
+        <div class="card stat">
+          <div class="stat-value" style="font-size: 42px;">全产业链</div>
+          <div class="stat-label">资产布局</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3: 最终结论 -->
+  <div class="slide">
+    <div class="content" style="text-align: center;">
+      <h2 style="color: #9ca3af;">最终结论</h2>
+      <div class="big-number" style="font-size: 80px; margin: 40px 0;">可以建仓</div>
+      <p style="font-size: 32px; color: #10b981; font-weight: 600;">好生意 + 好文化 + 好价格</p>
+      <p style="color: #9ca3af; margin-top: 24px;">值得长期持有</p>
+    </div>
+  </div>
+
+  <!-- Slide 4: 五关检验 -->
+  <div class="slide">
+    <div class="content">
+      <h2>五关检验总览</h2>
+      <table>
+        <tr><th>关卡</th><th>核心问题</th><th>结论</th></tr>
+        <tr><td>第一关</td><td>有没有硬伤？</td><td class="success">✅ 通过</td></tr>
+        <tr><td>第二关</td><td>这是门好生意吗？</td><td class="success">✅ 通过</td></tr>
+        <tr><td>第三关</td><td>管理层靠谱吗？</td><td class="success">✅ 通过</td></tr>
+        <tr><td>第四关</td><td>现在便宜吗？</td><td class="success">✅ 通过</td></tr>
+        <tr><td>第五关</td><td>停牌 10 年敢拿吗？</td><td class="success">✅ 通过</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Slide 5: 第一关排雷 -->
+  <div class="slide">
+    <div class="content">
+      <h2>第一关：排雷</h2>
+      <p style="color: #9ca3af; margin-bottom: 32px;">有没有硬伤？</p>
+      <div class="grid-2">
+        <div class="card">
+          <h4 class="success">✅ 能力圈</h4>
+          <p>能用一句话说清怎么赚钱</p>
+        </div>
+        <div class="card">
+          <h4 class="success">✅ 杠杆</h4>
+          <p>资产负债率 35%（警戒线 70%）</p>
+        </div>
+        <div class="card">
+          <h4 class="success">✅ 盈利</h4>
+          <p>连续 3 年净利润 500 亿+</p>
+        </div>
+        <div class="card">
+          <h4 class="success">✅ 诚信</h4>
+          <p>央企背景，无财务造假</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 6: 第二关生意本质 -->
+  <div class="slide">
+    <div class="content">
+      <h2>第二关：生意本质</h2>
+      <p style="color: #9ca3af; margin-bottom: 32px;">这是门好生意吗？</p>
+      <h3 class="highlight">护城河</h3>
+      <div class="grid-3">
+        <div class="card">
+          <h4>资源壁垒</h4>
+          <p>优质低成本煤矿</p>
+        </div>
+        <div class="card">
+          <h4>运输壁垒</h4>
+          <p>自有铁路 + 港口 + 船队</p>
+        </div>
+        <div class="card">
+          <h4>一体化</h4>
+          <p>内部供煤 80%</p>
+        </div>
+      </div>
+      <p class="quote" style="margin-top: 32px; font-size: 24px;">
+        <span class="success">印钞机</span> — 低投入高产出，自由现金流年 500 亿+
+      </p>
+    </div>
+  </div>
+
+  <!-- Slide 7: 第三关人和文化 -->
+  <div class="slide">
+    <div class="content">
+      <h2>第三关：人和文化</h2>
+      <p style="color: #9ca3af; margin-bottom: 32px;">管理层靠谱吗？</p>
+      <div class="grid-2">
+        <div class="card">
+          <h4>本分检验</h4>
+          <p>✅ 央企背景，稳健经营</p>
+          <p>✅ 承诺兑现率 100%</p>
+        </div>
+        <div class="card">
+          <h4>股东回报</h4>
+          <p class="highlight" style="font-size: 28px; font-weight: 600; margin-top: 12px;">2024 分红 76.5%</p>
+          <p>A 股股息率 6.2%</p>
+          <p>H 股股息率 7.8%</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 8: 第四关价格 -->
+  <div class="slide">
+    <div class="content">
+      <h2>第四关：价格</h2>
+      <p style="color: #9ca3af; margin-bottom: 32px;">现在便宜吗？</p>
+      <div class="grid-3">
+        <div class="card stat">
+          <div class="stat-value">7.6x</div>
+          <div class="stat-label">PE（2024）</div>
+        </div>
+        <div class="card stat">
+          <div class="stat-value">1.2x</div>
+          <div class="stat-label">PB</div>
+        </div>
+        <div class="card stat">
+          <div class="stat-value">6.2%</div>
+          <div class="stat-label">股息率</div>
+        </div>
+      </div>
+      <p class="quote" style="margin-top: 32px;">
+        隐含回报率 13%（国债 2.5% 的 <span class="highlight">5 倍</span>）
+      </p>
+    </div>
+  </div>
+
+  <!-- Slide 9: 第五关终极拷问 -->
+  <div class="slide">
+    <div class="content">
+      <h2>第五关：终极拷问</h2>
+      <p style="color: #9ca3af; margin-bottom: 32px;">如果停牌 10 年，你还愿意买吗？</p>
+      <h3 class="success">愿意的理由</h3>
+      <div style="margin-top: 24px;">
+        <p>✅ 煤炭仍是主体能源（10 年内难替代）</p>
+        <p>✅ 一体化护城河深</p>
+        <p>✅ 高分红政策（65%+）</p>
+        <p>✅ 当前估值低，下行风险有限</p>
+        <p>✅ 央企背景，经营稳健</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 10: 风险提示 -->
+  <div class="slide">
+    <div class="content">
+      <h2>核心风险提示</h2>
+      <div class="grid-2" style="margin-top: 40px;">
+        <div class="card">
+          <h4 class="warning">⚠️ 煤炭价格下跌</h4>
+          <p>概率：中 | 影响：大</p>
+        </div>
+        <div class="card">
+          <h4 class="warning">⚠️ 能源转型加速</h4>
+          <p>概率：中 | 影响：大</p>
+        </div>
+        <div class="card">
+          <h4 class="warning">⚠️ 用电需求下滑</h4>
+          <p>概率：中 | 影响：中</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 11: 关键财务数据 -->
+  <div class="slide">
+    <div class="content">
+      <h2>关键财务数据</h2>
+      <table>
+        <tr><th>指标（亿元）</th><th>2022</th><th>2023</th><th>2024</th></tr>
+        <tr><td>营业收入</td><td>3445</td><td>3434</td><td>3300</td></tr>
+        <tr><td>归母净利润</td><td>696</td><td>597</td><td>587</td></tr>
+        <tr><td>分红金额</td><td>505</td><td>447</td><td>449</td></tr>
+        <tr><td>分红比例</td><td>72.8%</td><td>75.2%</td><td class="success">76.5%</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Slide 12: 估值对比 -->
+  <div class="slide">
+    <div class="content">
+      <h2>估值对比</h2>
+      <table>
+        <tr><th>公司</th><th>PE</th><th>股息率</th></tr>
+        <tr><td class="highlight">中国神华</td><td class="highlight">7.6x</td><td class="highlight">6.2%</td></tr>
+        <tr><td>陕西煤业</td><td>8.5x</td><td>5.5%</td></tr>
+        <tr><td>长江电力</td><td>18x</td><td>3.5%</td></tr>
+        <tr><td>贵州茅台</td><td>25x</td><td>1.5%</td></tr>
+      </table>
+      <p class="quote" style="margin-top: 32px; font-size: 24px;">
+        <span class="success">神华明显低估</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Slide 13: 建仓建议 -->
+  <div class="slide">
+    <div class="content">
+      <h2>建仓建议</h2>
+      <div class="grid-2" style="margin-top: 40px;">
+        <div class="card">
+          <h4>仓位配置</h4>
+          <p class="highlight" style="font-size: 32px; font-weight: 600; margin-top: 12px;">5-10%</p>
+          <p>核心持仓</p>
+        </div>
+        <div class="card">
+          <h4>建仓方式</h4>
+          <p>分批建仓</p>
+          <p>避免一次性买入</p>
+        </div>
+        <div class="card">
+          <h4>持有期</h4>
+          <p class="highlight" style="font-size: 32px; font-weight: 600; margin-top: 12px;">3-5 年+</p>
+          <p>长期持有</p>
+        </div>
+        <div class="card">
+          <h4>预期回报</h4>
+          <p class="success" style="font-size: 32px; font-weight: 600; margin-top: 12px;">10-15%</p>
+          <p>年化（股息 + 估值修复）</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 14: 关键跟踪指标 -->
+  <div class="slide">
+    <div class="content">
+      <h2>关键跟踪指标</h2>
+      <div style="margin-top: 32px;">
+        <div class="card" style="margin-bottom: 16px;">
+          <h4 class="warning">⚠️ 煤炭价格</h4>
+          <p>警戒线：秦皇岛 5500 大卡跌破 <span class="highlight">600 元/吨</span></p>
+        </div>
+        <div class="card" style="margin-bottom: 16px;">
+          <h4 class="warning">⚠️ 发电量增速</h4>
+          <p>警戒线：同比连续 2 季度负增长</p>
+        </div>
+        <div class="card" style="margin-bottom: 16px;">
+          <h4 class="warning">⚠️ 分红比例</h4>
+          <p>警戒线：低于 <span class="highlight">60%</span></p>
+        </div>
+        <div class="card">
+          <h4 class="warning">⚠️ 资产负债率</h4>
+          <p>警戒线：超过 <span class="highlight">50%</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 15: 段永平式总结 -->
+  <div class="slide">
+    <div class="content" style="text-align: center;">
+      <h2 style="color: #9ca3af;">段永平式总结</h2>
+      <p class="quote" style="font-size: 32px; color: #fff; border-left-color: #10b981;">
+        中国神华是一门你看得懂的生意，能持续赚钱，现在价格还便宜。
+      </p>
+      <p class="quote" style="font-size: 32px; color: #fff; border-left-color: #10b981;">
+        这样的公司不多，遇到了就别错过。
+      </p>
+    </div>
+  </div>
+
+  <!-- Slide 16: 谢谢 -->
+  <div class="slide">
+    <div class="content" style="text-align: center;">
+      <h1 style="font-size: 48px;">谢谢</h1>
+      <p style="color: #9ca3af; margin-top: 40px;">报告已保存</p>
+      <p style="color: #6b7280; font-size: 14px; margin-top: 24px;">/root/.openclaw/workspace/invest/投资分析报告/中国神华_20260319_0857.md</p>
+      <p style="color: #3b82f6; margin-top: 60px; font-size: 28px;">Q&A</p>
+    </div>
+  </div>
+
+  <!-- 进度条和导航提示 -->
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress" style="width: 6.25%;"></div>
+  </div>
+  <div class="nav-hint">← → 翻页</div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const progress = document.getElementById('progress');
+
+    function updateSlide() {
+      slides.forEach((slide, index) => {
+        slide.classList.toggle('active', index === currentSlide);
+      });
+      progress.style.width = ((currentSlide + 1) / slides.length * 100) + '%';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+        currentSlide = Math.min(currentSlide + 1, slides.length - 1);
+        updateSlide();
+      } else if (e.key === 'ArrowLeft') {
+        currentSlide = Math.max(currentSlide - 1, 0);
+        updateSlide();
+      }
+    });
+
+    // 触摸支持
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+    });
+    document.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].clientX;
+      if (touchStartX - touchEndX > 50) {
+        currentSlide = Math.min(currentSlide + 1, slides.length - 1);
+        updateSlide();
+      } else if (touchEndX - touchStartX > 50) {
+        currentSlide = Math.max(currentSlide - 1, 0);
+        updateSlide();
+      }
+    });
+
+    // 点击支持
+    document.addEventListener('click', (e) => {
+      if (e.clientX > window.innerWidth / 2) {
+        currentSlide = Math.min(currentSlide + 1, slides.length - 1);
+        updateSlide();
+      } else {
+        currentSlide = Math.max(currentSlide - 1, 0);
+        updateSlide();
+      }
+    });
+  </script>
+</body>
+</html>
